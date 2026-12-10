@@ -16,7 +16,11 @@ export function Cabecera() {
 // 🪜 PieDePagina: un <footer className="pie"> con el texto  «© 2026/27 · 6 libros»
 //    (el curso, de CURSO; el número, LIBROS.length: nada escrito a mano).
 export function PieDePagina() {
-  throw new Error("Sin hacer");
+  return(
+     <footer className="pie">
+      © {CURSO} · {LIBROS.length} libros
+     </footer>
+  );
 }
 
 // ✍️ LibroDestacado: el PRIMER libro de LIBROS, así:
@@ -26,7 +30,18 @@ export function PieDePagina() {
 //      <img src="/portadas/111.jpg" alt="Portada de Momo" />      ← src y alt con el isbn y el título del libro
 //    </article>
 export function LibroDestacado() {
-  throw new Error("Sin hacer");
+  const libro =  LIBROS[0];
+
+  return(
+    <article className="destacado">
+      <h2>{libro.titulo}</h2>
+      <p>{libro.autor} · {libro.anio}</p>
+      <img
+        src={`/portadas/${libro.isbn}.jpg`}
+        alt="{`Portada de ${libro.titulo}`}"
+      />
+    </article>
+  );
 }
 
 // ✍️ Buscador: un formulario de búsqueda que todavía no hace nada:
