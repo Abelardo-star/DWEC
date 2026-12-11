@@ -36,10 +36,7 @@ export function LibroDestacado() {
     <article className="destacado">
       <h2>{libro.titulo}</h2>
       <p>{libro.autor} · {libro.anio}</p>
-      <img
-        src={`/portadas/${libro.isbn}.jpg`}
-        alt="{`Portada de ${libro.titulo}`}"
-      />
+      <img src={`/portadas/${libro.isbn}.jpg`} alt={`Portada de ${libro.titulo}`}/>
     </article>
   );
 }
@@ -51,5 +48,11 @@ export function LibroDestacado() {
 //      <button type="submit" style={…}>🔍</button>                  ← con un style en línea: fondo #ea4335 y letra blanca
 //    </form>
 export function Buscador() {
-  throw new Error("Sin hacer");
+  return(
+    <form role="search" className="buscador">
+      <label htmlFor="q">Buscar</label>
+      <input id="q" type="search" placeholder="Título o autor" />
+      <button type="submit" style={{ backgroundColor: "#ea4335", color: "#fff" }}>🔍</button>
+    </form>
+  );
 }
